@@ -159,7 +159,7 @@ export function HRDashboardView() {
   type HRSectionTab = 'home_grid' | 'swimmers_oversight' | 'daily_roll_call' | 'tasks' | 'attendance_penalties' | 'subscription_settings';
   const [activeTab, setActiveTabState] = useState<HRSectionTab>('home_grid');
   const sectionHistoryRef = useRef<HRSectionTab[]>(['home_grid']);
-  const [isDarkTheme, setIsDarkTheme] = useState(true);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const setActiveTab = useCallback((nextTab: HRSectionTab) => {
@@ -907,62 +907,72 @@ export function HRDashboardView() {
 
   return (
     <div className="space-y-5" dir="rtl">
-      {/* ==================== SIMPLE VISUAL GRID HOME (واجهة الأيقونات المقسمة البسيطة) ==================== */}
+      {/* ==================== SIMPLE VISUAL GRID HOME ==================== */}
       {activeTab === 'home_grid' && (
         <div
-          className={`max-w-xl mx-auto rounded-[38px] p-5 sm:p-7 shadow-2xl border transition-all duration-200 ${
+          className={`max-w-xl mx-auto rounded-3xl p-5 sm:p-7 border transition-colors ${
             isDarkTheme
-              ? 'bg-[#1e1f35] border-white/10 text-white'
-              : 'bg-white border-slate-200 text-slate-900'
+              ? 'bg-slate-900 border-slate-800 text-slate-100'
+              : 'bg-white border-slate-200/80 text-slate-900 shadow-xs'
           }`}
         >
-          {/* Minimal Top Header inside Launcher (Like the uploaded reference UI) */}
+          {/* Minimal Top Header inside Launcher */}
           <div className="flex items-center justify-between mb-6">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className={`p-2.5 rounded-2xl transition-colors cursor-pointer ${
-                isDarkTheme ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-800'
+              className={`p-2.5 rounded-xl transition-colors cursor-pointer active:scale-[0.98] ${
+                isDarkTheme
+                  ? 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                  : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
               }`}
-              title="فتح القائمة (التلت شرط)"
+              title="القائمة"
             >
-              <LayoutGrid className="w-5 h-5" />
+              <LayoutGrid className="w-[18px] h-[18px] stroke-[1.75]" />
             </button>
 
             <div className="text-center">
-              <h1 className="text-base sm:text-lg font-black tracking-tight">أكاديمية مطروح للسباحة</h1>
-              <p className={`text-[11px] ${isDarkTheme ? 'text-slate-400' : 'text-slate-500'}`}>
-                أهلاً بك، {currentUser?.name}
+              <h1 className="text-base sm:text-lg font-semibold leading-snug">
+                أكاديمية مطروح للسباحة
+              </h1>
+              <p className={`text-xs mt-0.5 ${isDarkTheme ? 'text-slate-400' : 'text-slate-500'}`}>
+                {currentUser?.name}
               </p>
             </div>
 
             <button
               onClick={() => setIsDarkTheme(!isDarkTheme)}
-              className={`p-2.5 rounded-2xl transition-colors cursor-pointer ${
-                isDarkTheme ? 'bg-white/10 text-amber-300' : 'bg-slate-100 text-slate-700'
+              className={`p-2.5 rounded-xl transition-colors cursor-pointer active:scale-[0.98] ${
+                isDarkTheme
+                  ? 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                  : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
               }`}
-              title="تبديل المظهر الفاتح / الداكن"
+              title="تبديل المظهر الفاتح والداكن"
             >
-              {isDarkTheme ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              {isDarkTheme ? (
+                <Sun className="w-[18px] h-[18px] stroke-[1.75]" />
+              ) : (
+                <Moon className="w-[18px] h-[18px] stroke-[1.75]" />
+              )}
             </button>
           </div>
 
-          {/* 2 Colorful Top Branch Cards (Like "Bedroom" & "Dinning Room" in reference image) */}
-          <div className="grid grid-cols-2 gap-3.5 mb-7">
+          {/* 2 Calm Primary Branch Cards (The single rich focal moment on the screen) */}
+          <div className="grid grid-cols-2 gap-3 mb-7">
             <button
               onClick={() => {
                 setSwimmerBranchFilter(MATROUH_BRANCHES[0]);
                 setActiveTab('swimmers_oversight');
               }}
-              className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-rose-500 to-pink-500 text-white text-right shadow-lg shadow-rose-500/30 hover:scale-[1.02] transition-all cursor-pointer"
+              className="p-4 sm:p-5 rounded-2xl bg-[#0c4a6e] hover:bg-[#075985] active:scale-[0.99] text-white text-start transition-colors cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mb-3">
-                <Waves className="w-5 h-5 text-white" />
+              <div className="w-9 h-9 rounded-xl bg-white/12 flex items-center justify-center mb-3">
+                <Waves className="w-[18px] h-[18px] text-sky-100 stroke-[1.75]" />
               </div>
-              <div className="font-black text-sm sm:text-base truncate">فندق السلام</div>
-              <div className="text-[11px] text-rose-100 mt-0.5">القوات المسلحة - مطروح</div>
-              <div className="mt-3 pt-2 border-t border-white/20 flex items-center justify-between text-[11px] font-bold">
-                <span>⚡ {salamCount} لاعب</span>
-                <span>عرض ←</span>
+              <div className="font-semibold text-sm sm:text-base truncate">فندق السلام</div>
+              <div className="text-xs text-sky-100/80 mt-0.5">القوات المسلحة</div>
+              <div className="mt-4 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs font-medium">
+                <span className="tabular-nums">{salamCount} لاعب</span>
+                <span className="text-sky-100/90">عرض</span>
               </div>
             </button>
 
@@ -971,179 +981,150 @@ export function HRDashboardView() {
                 setSwimmerBranchFilter(MATROUH_BRANCHES[1]);
                 setActiveTab('swimmers_oversight');
               }}
-              className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-right shadow-lg shadow-amber-500/30 hover:scale-[1.02] transition-all cursor-pointer"
+              className="p-4 sm:p-5 rounded-2xl bg-[#0f766e] hover:bg-[#115e59] active:scale-[0.99] text-white text-start transition-colors cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mb-3">
-                <Waves className="w-5 h-5 text-white" />
+              <div className="w-9 h-9 rounded-xl bg-white/12 flex items-center justify-center mb-3">
+                <MapPin className="w-[18px] h-[18px] text-teal-100 stroke-[1.75]" />
               </div>
-              <div className="font-black text-sm sm:text-base truncate">النادي الاجتماعي</div>
-              <div className="text-[11px] text-amber-100 mt-0.5">مرسى مطروح</div>
-              <div className="mt-3 pt-2 border-t border-white/20 flex items-center justify-between text-[11px] font-bold">
-                <span>⚡ {socialCount} لاعب</span>
-                <span>عرض ←</span>
+              <div className="font-semibold text-sm sm:text-base truncate">النادي الاجتماعي</div>
+              <div className="text-xs text-teal-100/80 mt-0.5">مرسى مطروح</div>
+              <div className="mt-4 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs font-medium">
+                <span className="tabular-nums">{socialCount} لاعب</span>
+                <span className="text-teal-100/90">عرض</span>
               </div>
             </button>
           </div>
 
           {/* Section Title */}
-          <div className="text-xs sm:text-sm font-extrabold mb-3.5 px-1">
-            الأقسام المقسمة (اضغط على أي قسم لفتحه)
+          <div className={`text-xs font-medium mb-3 px-0.5 ${isDarkTheme ? 'text-slate-400' : 'text-slate-500'}`}>
+            الأقسام الرئيسية
           </div>
 
-          {/* 3x2 Grid of Rounded Square Icon Tiles (Like the 6 appliances/folders in reference images) */}
-          <div className="grid grid-cols-3 gap-3.5">
-            <button
-              onClick={() => {
-                setSwimmerBranchFilter('all');
-                setActiveTab('swimmers_oversight');
-              }}
-              className={`p-4 rounded-3xl flex flex-col items-center text-center justify-center gap-2.5 transition-all hover:scale-105 cursor-pointer border ${
-                isDarkTheme
-                  ? 'bg-[#2a2c47] border-white/5 hover:border-white/20 shadow-md'
-                  : 'bg-slate-50 border-slate-200/80 hover:border-sky-300 shadow-xs'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/30">
-                <GraduationCap className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-bold text-xs sm:text-sm">اللاعبين</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{swimmers.length} لاعب • واتساب</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('daily_roll_call')}
-              className={`p-4 rounded-3xl flex flex-col items-center text-center justify-center gap-2.5 transition-all hover:scale-105 cursor-pointer border ${
-                isDarkTheme
-                  ? 'bg-[#2a2c47] border-white/5 hover:border-white/20 shadow-md'
-                  : 'bg-slate-50 border-slate-200/80 hover:border-sky-300 shadow-xs'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-600/30">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-bold text-xs sm:text-sm">كراسة الغياب</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">والمستوى الفني</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('subscription_settings')}
-              className={`p-4 rounded-3xl flex flex-col items-center text-center justify-center gap-2.5 transition-all hover:scale-105 cursor-pointer border ${
-                isDarkTheme
-                  ? 'bg-[#2a2c47] border-white/5 hover:border-white/20 shadow-md'
-                  : 'bg-slate-50 border-slate-200/80 hover:border-sky-300 shadow-xs'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-teal-500 text-white flex items-center justify-center shadow-md shadow-teal-500/30">
-                <CreditCard className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-bold text-xs sm:text-sm">الاشتراكات</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{subscriptionPlans.length} باقات</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('tasks')}
-              className={`p-4 rounded-3xl flex flex-col items-center text-center justify-center gap-2.5 transition-all hover:scale-105 cursor-pointer border ${
-                isDarkTheme
-                  ? 'bg-[#2a2c47] border-white/5 hover:border-white/20 shadow-md'
-                  : 'bg-slate-50 border-slate-200/80 hover:border-sky-300 shadow-xs'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/30">
-                <CheckSquare className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-bold text-xs sm:text-sm">الكادر والمهام</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{tasks.length} مهام</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('attendance_penalties')}
-              className={`p-4 rounded-3xl flex flex-col items-center text-center justify-center gap-2.5 transition-all hover:scale-105 cursor-pointer border ${
-                isDarkTheme
-                  ? 'bg-[#2a2c47] border-white/5 hover:border-white/20 shadow-md'
-                  : 'bg-slate-50 border-slate-200/80 hover:border-sky-300 shadow-xs'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-bold text-xs sm:text-sm">حضور ومكافآت</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">سجل الفريق</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setGlobalTab('coach_dashboard')}
-              className={`p-4 rounded-3xl flex flex-col items-center text-center justify-center gap-2.5 transition-all hover:scale-105 cursor-pointer border ${
-                isDarkTheme
-                  ? 'bg-[#2a2c47] border-white/5 hover:border-white/20 shadow-md'
-                  : 'bg-slate-50 border-slate-200/80 hover:border-sky-300 shadow-xs'
-              }`}
-            >
-              <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/30">
-                <BellRing className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-bold text-xs sm:text-sm">رسائل المدرب</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">ليلة التمرين</div>
-              </div>
-            </button>
+          {/* 3x2 Calm Uniform Grid */}
+          <div className="grid grid-cols-3 gap-3">
+            {[
+              {
+                label: 'اللاعبون',
+                meta: `${swimmers.length} لاعب`,
+                icon: GraduationCap,
+                onClick: () => {
+                  setSwimmerBranchFilter('all');
+                  setActiveTab('swimmers_oversight');
+                },
+              },
+              {
+                label: 'كراسة الغياب',
+                meta: 'والتقييم الفني',
+                icon: BookOpen,
+                onClick: () => setActiveTab('daily_roll_call'),
+              },
+              {
+                label: 'الاشتراكات',
+                meta: `${subscriptionPlans.length} باقات`,
+                icon: CreditCard,
+                onClick: () => setActiveTab('subscription_settings'),
+              },
+              {
+                label: 'المهام',
+                meta: `${tasks.length} مهمة`,
+                icon: CheckSquare,
+                onClick: () => setActiveTab('tasks'),
+              },
+              {
+                label: 'سجل الكادر',
+                meta: 'حضور ومكافآت',
+                icon: Award,
+                onClick: () => setActiveTab('attendance_penalties'),
+              },
+              {
+                label: 'بوابة المدرب',
+                meta: 'رسائل التمرين',
+                icon: BellRing,
+                onClick: () => setGlobalTab('coach_dashboard'),
+              },
+            ].map(tile => {
+              const Icon = tile.icon;
+              return (
+                <button
+                  key={tile.label}
+                  onClick={tile.onClick}
+                  className={`p-4 rounded-2xl flex flex-col items-center text-center justify-center gap-2.5 transition-colors active:scale-[0.98] cursor-pointer border ${
+                    isDarkTheme
+                      ? 'bg-slate-800/70 border-slate-700/70 hover:bg-slate-800 text-slate-100'
+                      : 'bg-slate-50/70 border-slate-200/70 hover:bg-slate-100/80 text-slate-900'
+                  }`}
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                      isDarkTheme
+                        ? 'bg-slate-700/80 text-sky-300'
+                        : 'bg-white border border-slate-200/80 text-sky-700'
+                    }`}
+                  >
+                    <Icon className="w-[18px] h-[18px] stroke-[1.75]" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-xs sm:text-sm leading-snug">{tile.label}</div>
+                    <div className={`text-[11px] mt-0.5 tabular-nums ${isDarkTheme ? 'text-slate-400' : 'text-slate-500'}`}>
+                      {tile.meta}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Bottom Coral Pill Button (Like "Add new appliance" at bottom of reference image) */}
-          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          {/* Primary Action */}
+          <div className="mt-6">
             <button
               onClick={handleOpenAddSwimmer}
-              className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-black text-xs sm:text-sm shadow-xl shadow-rose-500/30 flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="w-full py-3 px-5 rounded-xl bg-sky-700 hover:bg-sky-800 active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
-              <Plus className="w-4 h-4" />
-              <span>+ تسجيل لاعب جديد بالصورة ورقم واتساب ولي الأمر</span>
+              <Plus className="w-[18px] h-[18px] stroke-[1.75]" />
+              <span>تسجيل لاعب جديد</span>
             </button>
           </div>
 
-          {/* Standalone Native Android APK Download & WhatsApp Share Banner */}
+          {/* Standalone Android APK Download & WhatsApp Share */}
           <div
-            className={`mt-5 p-4 rounded-3xl border flex flex-col sm:flex-row items-center justify-between gap-3 ${
+            className={`mt-5 p-4 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
               isDarkTheme
-                ? 'bg-[#2a2c47] border-teal-500/30 text-white'
-                : 'bg-teal-50/80 border-teal-200 text-slate-900'
+                ? 'bg-slate-800/60 border-slate-700/70 text-slate-100'
+                : 'bg-slate-50 border-slate-200/80 text-slate-900'
             }`}
           >
-            <div className="text-right space-y-0.5">
-              <div className="font-black text-xs sm:text-sm flex items-center gap-1.5">
-                <span>📲 تطبيق الأندرويد المستقل (.APK) بدون متجر جوجل</span>
+            <div className="text-start space-y-0.5">
+              <div className="font-semibold text-xs sm:text-sm">
+                تطبيق الأندرويد المستقل
               </div>
-              <p className="text-[11px] opacity-80">
-                حمل ملف الـ APK الرسمي وأرسله على واتساب للموظفين والمدربين ليعمل معهم أونلاين بالإشعارات الفورية
+              <p className={`text-xs ${isDarkTheme ? 'text-slate-400' : 'text-slate-500'}`}>
+                حمّل التطبيق أو أرسله للفريق عبر واتساب لاستقبال الإشعارات
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto justify-center">
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
               <a
                 href="/AquaTrack-Matrouh.apk"
                 download="AquaTrack-Matrouh.apk"
-                className="flex-1 sm:flex-none px-4 py-2 rounded-2xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs shadow-md flex items-center justify-center gap-1.5 transition-all"
+                className={`flex-1 sm:flex-none px-3.5 py-2 rounded-xl font-medium text-xs flex items-center justify-center gap-1.5 transition-colors border ${
+                  isDarkTheme
+                    ? 'bg-slate-900 hover:bg-slate-700 border-slate-700 text-slate-100'
+                    : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-800'
+                }`}
               >
-                <span>⬇️ تحميل ملف APK</span>
+                <Upload className="w-3.5 h-3.5 rotate-180 stroke-[1.75]" />
+                <span>تحميل APK</span>
               </a>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
-                  '📲 حمل تطبيق منظومة أكاديمية السباحة بمطروح المستقل (APK) مباشرة من هنا:\nhttps://aquatrack2.vercel.app/AquaTrack-Matrouh.apk'
+                  'حمل تطبيق أكاديمية السباحة بمطروح (APK) مباشرة من هنا:\nhttps://aquatrack2.vercel.app/AquaTrack-Matrouh.apk'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-all"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>إرسال للموظفين واتساب</span>
+                <MessageCircle className="w-3.5 h-3.5 stroke-[1.75]" />
+                <span>مشاركة</span>
               </a>
             </div>
           </div>
@@ -1152,52 +1133,52 @@ export function HRDashboardView() {
 
       {/* Simple Back Navigation Bar when inside a specific section */}
       {activeTab !== 'home_grid' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
           <button
             onClick={() => setActiveTab('home_grid')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-medium transition-colors cursor-pointer"
           >
-            <ArrowRight className="w-4 h-4" />
-            <span>رجوع للواجهة المقسمة الرئيسية</span>
+            <ArrowRight className="w-4 h-4 stroke-[1.75]" />
+            <span>الرئيسية</span>
           </button>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab('swimmers_oversight')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                activeTab === 'swimmers_oversight' ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-700'
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'swimmers_oversight' ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
               }`}
             >
-              اللاعبين ({swimmers.length})
+              اللاعبون ({swimmers.length})
             </button>
             <button
               onClick={() => setActiveTab('daily_roll_call')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                activeTab === 'daily_roll_call' ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700'
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'daily_roll_call' ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
               }`}
             >
               كراسة الغياب
             </button>
             <button
               onClick={() => setActiveTab('subscription_settings')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                activeTab === 'subscription_settings' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700'
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'subscription_settings' ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
               }`}
             >
               الاشتراكات
             </button>
             <button
               onClick={() => setActiveTab('tasks')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                activeTab === 'tasks' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'tasks' ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
               }`}
             >
               المهام والكادر
             </button>
             <button
               onClick={() => setActiveTab('attendance_penalties')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                activeTab === 'attendance_penalties' ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'attendance_penalties' ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
               }`}
             >
               حضور ومكافآت

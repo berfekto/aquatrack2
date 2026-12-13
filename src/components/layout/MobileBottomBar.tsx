@@ -37,23 +37,23 @@ export function MobileBottomBar() {
     ] : [
       {
         id: 'hr_dashboard',
-        label: 'HR وكراسة الغياب',
+        label: 'الإدارة',
         icon: CheckSquare,
       },
       {
         id: 'dashboard',
-        label: 'الرئيسية',
+        label: 'ملخص',
         icon: LayoutDashboard,
       },
       {
         id: 'attendance',
-        label: 'البصمة',
+        label: 'الحضور',
         icon: ClockCheck,
       },
     ]),
     {
       id: 'students',
-      label: 'السباحين',
+      label: 'اللاعبون',
       icon: GraduationCap,
     },
     {
@@ -66,7 +66,7 @@ export function MobileBottomBar() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-1.5 px-2 lg:hidden shadow-lg transition-all"
+      className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 pt-2 pb-1.5 px-2 lg:hidden"
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 6px)' }}
       dir="rtl"
     >
@@ -79,24 +79,21 @@ export function MobileBottomBar() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors cursor-pointer active:scale-[0.97] ${
                 isActive
-                  ? 'text-sky-600 font-bold scale-105'
+                  ? 'text-sky-700 bg-sky-50 font-semibold'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               <div className="relative">
-                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+                <Icon className="w-[18px] h-[18px] stroke-[1.75]" />
                 {tab.badgeCount !== undefined && tab.badgeCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 bg-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-pulse">
+                  <span className="absolute -top-1.5 -end-2 bg-rose-600 text-white text-[9px] font-medium tabular-nums min-w-4 h-4 px-1 rounded-full flex items-center justify-center">
                     {tab.badgeCount}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] mt-1 tracking-tight">{tab.label}</span>
-              {isActive && (
-                <span className="w-1 h-1 bg-sky-600 rounded-full mt-0.5" />
-              )}
+              <span className="text-[11px] mt-1 leading-none whitespace-nowrap">{tab.label}</span>
             </button>
           );
         })}
@@ -104,10 +101,10 @@ export function MobileBottomBar() {
         {/* Menu drawer button */}
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="relative flex flex-col items-center justify-center py-1 px-2 rounded-xl text-slate-500 hover:text-slate-800 transition-all cursor-pointer"
+          className="relative flex flex-col items-center justify-center py-1.5 px-3 rounded-xl text-slate-500 hover:text-slate-800 transition-colors cursor-pointer active:scale-[0.97]"
         >
-          <Menu className="w-5 h-5 stroke-[1.8]" />
-          <span className="text-[10px] mt-1 tracking-tight">القائمة</span>
+          <Menu className="w-[18px] h-[18px] stroke-[1.75]" />
+          <span className="text-[11px] mt-1 leading-none whitespace-nowrap">القائمة</span>
         </button>
       </div>
     </nav>

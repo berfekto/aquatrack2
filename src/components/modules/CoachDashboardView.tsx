@@ -197,25 +197,23 @@ export function CoachDashboardView() {
   return (
     <div className="space-y-6" dir="rtl">
       {/* Top Banner / Coach Header */}
-      <div className="bg-gradient-to-r from-teal-900 via-sky-900 to-slate-900 rounded-3xl p-5 sm:p-7 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+      <div className="bg-[#0c4a6e] rounded-2xl p-5 sm:p-6 text-white">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
             <img
               src={currentUser?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}
               alt={currentUser?.name}
-              className="w-14 h-14 rounded-2xl object-cover border-2 border-white/20 shadow-md"
+              className="w-12 h-12 rounded-xl object-cover border border-white/20"
             />
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-400/20 text-teal-200 text-xs font-bold mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-teal-300" />
-                <span>بوابة الكابتن وتحضير التدريبات</span>
+              <div className="text-xs text-sky-200 font-medium">
+                بوابة الكابتن وتحضير التدريبات
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-white">
-                أهلاً بك، {currentUser?.name}
+              <h1 className="text-lg sm:text-xl font-semibold text-white mt-0.5 leading-snug">
+                {currentUser?.name}
               </h1>
-              <p className="text-xs sm:text-sm text-teal-100/80 mt-0.5">
-                تصلك هنا تلقائياً ليلة كل تمرينة رسائل مستويات اللاعبين المسجلة لدى الـ HR لتحضير التدريبات دون الانشغال بكشف الغياب
+              <p className="text-xs text-sky-100/80 mt-0.5 max-w-xl">
+                رسائل مستويات اللاعبين تصل تلقائياً ليلة كل تمرينة لتحضير الحصة.
               </p>
             </div>
           </div>
@@ -223,60 +221,62 @@ export function CoachDashboardView() {
           <button
             onClick={refreshAll}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-all cursor-pointer self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white transition-colors cursor-pointer self-start md:self-auto"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span>تحديث رسائل المستويات</span>
+            <RefreshCw className={`w-4 h-4 stroke-[1.75] ${loading ? 'animate-spin' : ''}`} />
+            <span>تحديث</span>
           </button>
         </div>
 
         {/* Coach Overview Counters */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/10">
-          <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10">
-            <div className="text-[11px] text-teal-200 font-medium">مجموعات التدريب</div>
-            <div className="text-xl font-black text-white mt-0.5">{briefings.length} مجموعات</div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-white/12">
+          <div className="bg-white/8 px-3.5 py-2.5 rounded-xl">
+            <div className="text-xs text-sky-200">المجموعات</div>
+            <div className="text-lg font-semibold text-white tabular-nums mt-0.5">{briefings.length}</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10">
-            <div className="text-[11px] text-sky-200 font-medium">إجمالي السباحين بالمجموعات</div>
-            <div className="text-xl font-black text-white mt-0.5">{assignedSwimmers.length} لاعب</div>
+          <div className="bg-white/8 px-3.5 py-2.5 rounded-xl">
+            <div className="text-xs text-sky-200">اللاعبون</div>
+            <div className="text-lg font-semibold text-white tabular-nums mt-0.5">{assignedSwimmers.length}</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10">
-            <div className="text-[11px] text-amber-200 font-medium">مهام مكلف بها</div>
-            <div className="text-xl font-black text-amber-300 mt-0.5">{pendingTasksCount + inProgressTasksCount} مهمة</div>
+          <div className="bg-white/8 px-3.5 py-2.5 rounded-xl">
+            <div className="text-xs text-sky-200">مهام جارية</div>
+            <div className="text-lg font-semibold text-white tabular-nums mt-0.5">{pendingTasksCount + inProgressTasksCount}</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10">
-            <div className="text-[11px] text-emerald-200 font-medium">صافي مكافآتي</div>
-            <div className="text-xl font-black text-emerald-300 mt-0.5 font-mono">+{totalBonuses} ج.م</div>
+          <div className="bg-white/8 px-3.5 py-2.5 rounded-xl">
+            <div className="text-xs text-sky-200">المكافآت</div>
+            <div className="text-lg font-semibold text-white tabular-nums mt-0.5">
+              <bdi dir="ltr">+{totalBonuses}</bdi> ج.م
+            </div>
           </div>
         </div>
       </div>
 
       {/* Tabs Switcher */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-slate-200/80 pb-2.5 overflow-x-auto no-scrollbar">
         <button
           onClick={() => setActiveTab('roll_call')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer ${
             activeTab === 'roll_call'
-              ? 'bg-teal-600 text-white shadow-md shadow-teal-600/30'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-sky-700 text-white'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
           }`}
         >
-          <BellRing className="w-4 h-4" />
-          <span>📬 رسائل تحضير التدريبات ومستويات المجموعات ({briefings.length})</span>
+          <BellRing className="w-4 h-4 stroke-[1.75]" />
+          <span>رسائل التحضير ({briefings.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('my_tasks')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer ${
             activeTab === 'my_tasks'
-              ? 'bg-teal-600 text-white shadow-md shadow-teal-600/30'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-sky-700 text-white'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
           }`}
         >
-          <CheckSquare className="w-4 h-4" />
-          <span>مهامي المكلف بها من HR ({myTasks.length})</span>
+          <CheckSquare className="w-4 h-4 stroke-[1.75]" />
+          <span>مهامي ({myTasks.length})</span>
           {pendingTasksCount > 0 && (
-            <span className="bg-amber-400 text-slate-950 font-mono text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+            <span className="bg-amber-200 text-amber-950 tabular-nums text-[11px] px-1.5 py-0.5 rounded-md font-medium">
               {pendingTasksCount}
             </span>
           )}
@@ -284,32 +284,32 @@ export function CoachDashboardView() {
 
         <button
           onClick={() => setActiveTab('my_record')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer ${
             activeTab === 'my_record'
-              ? 'bg-teal-600 text-white shadow-md shadow-teal-600/30'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-sky-700 text-white'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
           }`}
         >
-          <Award className="w-4 h-4" />
-          <span>سجلي الإداري وجزاءاتي والمكافآت ({myStaffLogs.length})</span>
+          <Award className="w-4 h-4 stroke-[1.75]" />
+          <span>سجلي الإداري ({myStaffLogs.length})</span>
         </button>
       </div>
 
       {/* ==================== TAB 1: AUTOMATIC PRE-WORKOUT GROUP LEVEL BRIEFINGS ==================== */}
       {activeTab === 'roll_call' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Info Banner explaining the workflow */}
-          <div className="bg-teal-50/90 border border-teal-200 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                <BellRing className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+                <BellRing className="w-[18px] h-[18px] stroke-[1.75]" />
               </div>
               <div>
-                <h2 className="font-bold text-teal-950 text-xs sm:text-sm">
-                  نظام رسائل تحضير التدريبات التلقائي (بدون انشغال المدرب بكراسة الغياب)
+                <h2 className="font-semibold text-slate-900 text-sm">
+                  رسائل تحضير التدريبات
                 </h2>
-                <p className="text-xs text-teal-800 mt-1 leading-relaxed">
-                  يتولى مسؤول الـ HR (<strong>أ/ يوسف سمير مصطفى</strong>) تسجيل غياب اللاعبين وسؤالك عن مستوياتهم بعد كل تمرينة، وتصلك هنا تلقائياً <strong>ليلة التمرينة التالية</strong> (مثلاً: الإثنين بالليل لمجموعة السبت والثلاثاء) قائمة بمستويات كل لاعب في المجموعة لتحضير التدريبات.
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  يتولى الـ HR تسجيل الغياب وتحديث المستويات، وتصلك هنا قائمة كل مجموعة ليلة التمرينة التالية.
                 </p>
               </div>
             </div>
@@ -317,9 +317,9 @@ export function CoachDashboardView() {
             <select
               value={selectedDaysFilter}
               onChange={e => setSelectedDaysFilter(e.target.value)}
-              className="bg-white border border-teal-200 rounded-xl px-3 py-2 text-xs font-bold text-teal-900 outline-none shrink-0"
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 outline-none shrink-0"
             >
-              <option value="all">📅 جميع المجاميع بالساعة</option>
+              <option value="all">جميع المجموعات</option>
               {briefings.map(b => (
                 <option key={b.id} value={b.id}>
                   مجموعة {b.training_days} ({b.training_time || 'من 6 إلى 7 م'})

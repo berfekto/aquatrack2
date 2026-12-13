@@ -57,38 +57,38 @@ export function Header({}: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 transition-all">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 sm:px-6 py-3">
       <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
-        {/* Right Side: The 3 Lines (التلت شرط) Button — Always visible */}
+        {/* Right Side: Menu button & Home shortcut */}
         <div className="flex items-center gap-2">
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="flex items-center gap-2 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl shadow-sm transition-all cursor-pointer"
-            title="القائمة المقسمة (التلت شرط)"
+            className="flex items-center gap-2 px-3 py-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white rounded-xl transition-colors cursor-pointer"
+            title="القائمة"
           >
-            <Menu className="w-5 h-5" />
-            <span className="text-xs font-bold">القائمة</span>
+            <Menu className="w-[18px] h-[18px] stroke-[1.75]" />
+            <span className="text-xs font-medium">القائمة</span>
           </button>
 
           <button
             onClick={handleGoHomeGrid}
-            className="p-2 text-slate-600 hover:text-sky-600 hover:bg-sky-50 rounded-2xl transition-colors cursor-pointer"
-            title="الواجهة الرئيسية المقسمة"
+            className="p-2 text-slate-600 hover:text-sky-700 hover:bg-sky-50 rounded-xl transition-colors cursor-pointer"
+            title="الرئيسية"
           >
-            <LayoutGrid className="w-5 h-5" />
+            <LayoutGrid className="w-[18px] h-[18px] stroke-[1.75]" />
           </button>
         </div>
 
-        {/* Center Title (Like "All Rooms" in the reference design) */}
+        {/* Center Title */}
         <button
           onClick={handleGoHomeGrid}
           className="text-center cursor-pointer group"
         >
-          <div className="text-sm sm:text-base font-black text-slate-900 group-hover:text-sky-600 transition-colors">
-            AquaTrack مطروح
+          <div className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">
+            أكاديمية مطروح للسباحة
           </div>
-          <div className="text-[10px] text-slate-400 font-semibold hidden sm:block">
-            فندق السلام للقوات المسلحة • النادي الاجتماعي
+          <div className="text-[11px] text-slate-500 hidden sm:block">
+            فندق السلام · النادي الاجتماعي
           </div>
         </button>
 
@@ -101,12 +101,12 @@ export function Header({}: HeaderProps) {
                 setNotifDropdownOpen(!notifDropdownOpen);
                 setUserDropdownOpen(false);
               }}
-              className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-2xl transition-all cursor-pointer"
+              className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
               title="الإشعارات"
             >
-              <Bell className="w-5 h-5" />
+              <Bell className="w-[18px] h-[18px] stroke-[1.75]" />
               {unreadNotifications.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-rose-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center animate-pulse">
+                <span className="absolute top-1 end-1 min-w-4 h-4 px-1 bg-rose-600 text-white text-[10px] font-medium tabular-nums rounded-full flex items-center justify-center">
                   {unreadNotifications.length}
                 </span>
               )}

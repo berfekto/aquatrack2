@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo } from "next/font/google";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 
-const cairo = Cairo({
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-cairo",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-arabic",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0284c7",
+  themeColor: "#0c4a6e",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -19,13 +19,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "أكوا برو | نظام إدارة أكاديميات السباحة والموارد البشرية",
-  description: "نظام إداري ومالي متكامل لإدارة أكاديميات السباحة، المدربين، جداول الحصص، الحضور والانصراف، والاشتراكات",
+  title: "أكاديمية مطروح للسباحة | إدارة الموارد البشرية واللاعبين",
+  description: "نظام إدارة أكاديمية السباحة بمرسى مطروح، اللاعبين، كراسة الغياب والتقييم الفني، والمهام",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "أكوا برو",
+    title: "أكاديمية مطروح",
   },
   icons: {
     icon: "/icon.svg",
@@ -39,14 +39,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
+    <html lang="ar" dir="rtl" className={`${ibmPlexArabic.variable} h-full antialiased`}>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans pb-16 lg:pb-0">
+      <body className="min-h-full flex flex-col bg-[#f5f7fa] text-slate-900 font-sans pb-20 lg:pb-0">
         {children}
         <script
           dangerouslySetInnerHTML={{
