@@ -8,18 +8,15 @@ import {
   Phone,
   Eye,
   EyeOff,
-  ShieldCheck,
   LogIn,
   AlertCircle,
   Smartphone,
-  Info
 } from 'lucide-react';
 import { MobileConnectModal } from '@/components/ui/MobileConnectModal';
 
 export function LoginView() {
   const { loginWithCredentials } = useApp();
 
-  // Login form state
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -36,7 +33,7 @@ export function LoginView() {
       return;
     }
     if (!password.trim()) {
-      setErrorMsg('يرجى إدخال كلمة المرور السرية');
+      setErrorMsg('يرجى إدخال كلمة المرور');
       return;
     }
 
@@ -44,7 +41,7 @@ export function LoginView() {
     try {
       const result = await loginWithCredentials(identifier.trim(), password.trim());
       if (!result.success) {
-        setErrorMsg(result.error || 'فشل تسجيل الدخول: تحقق من صحة كلمة المرور');
+        setErrorMsg(result.error || 'بيانات الدخول غير صحيحة');
       }
     } finally {
       setSubmitting(false);
@@ -53,75 +50,59 @@ export function LoginView() {
 
   return (
     <div
-      className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-sky-950 text-white flex flex-col justify-between p-3 sm:p-6"
+      className="min-h-screen bg-[#f5f7fa] text-slate-900 flex flex-col justify-between p-4 sm:p-6"
       dir="rtl"
     >
-      {/* Top Header */}
-      <div className="w-full max-w-md sm:max-w-xl mx-auto flex items-center justify-between py-2">
+      {/* Top Bar */}
+      <div className="w-full max-w-md mx-auto flex items-center justify-between py-2">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-400 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-sky-500/30">
-            <Waves className="w-5 h-5 stroke-[2.3]" />
+          <div className="w-9 h-9 rounded-xl bg-[#0c4a6e] flex items-center justify-center text-white">
+            <Waves className="w-[18px] h-[18px] stroke-[1.75]" />
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-base tracking-tight text-white">AquaTrack</span>
-              <span className="text-[10px] bg-sky-500/20 text-sky-300 font-bold px-1.5 py-0.5 rounded border border-sky-400/30">
-                PRO
-              </span>
+            <div className="text-sm font-semibold text-slate-900 leading-snug">
+              أكاديمية مطروح للسباحة
             </div>
-            <p className="text-[10px] text-slate-400">إدارة أكاديميات السباحة</p>
+            <p className="text-[11px] text-slate-500">فندق السلام · النادي الاجتماعي</p>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={() => setIsMobileModalOpen(true)}
-          className="hidden sm:flex items-center gap-1.5 text-xs bg-white/10 hover:bg-white/15 text-sky-200 px-3 py-1.5 rounded-xl border border-white/10 transition-all cursor-pointer"
+          className="hidden sm:flex items-center gap-1.5 text-xs bg-white hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200/80 transition-colors cursor-pointer"
         >
-          <Smartphone className="w-4 h-4 text-sky-300" />
-          <span>فتح على الموبايل (QR)</span>
+          <Smartphone className="w-4 h-4 stroke-[1.75] text-slate-500" />
+          <span>فتح على الموبايل</span>
         </button>
       </div>
 
       {/* Main Card Container */}
-      <div className="w-full max-w-md mx-auto my-auto py-4">
-        {/* Title & Badge */}
-        <div className="text-center mb-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 text-xs font-semibold mb-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-            <span>بوابة الدخول المحمية للكادر الإداري والتدريبي</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white">
-            منظومة أكوا برو - مرسى مطروح
+      <div className="w-full max-w-md mx-auto my-auto py-6">
+        <div className="mb-6 text-start">
+          <h1 className="text-2xl font-semibold text-slate-900 leading-snug">
+            تسجيل الدخول
           </h1>
-          <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-            فندق السلام للقوات المسلحة & النادي الاجتماعي بمرسى مطروح
+          <p className="text-sm text-slate-500 mt-1">
+            بوابة الإدارة والمدربين لمتابعة اللاعبين والمهام.
           </p>
-        </div>
-
-        {/* Clear Notice: Only HR and Manager can add new staff */}
-        <div className="mb-4 p-3 bg-sky-500/10 border border-sky-500/30 rounded-2xl text-sky-200 text-[11px] flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-          <div className="leading-relaxed">
-            <strong className="text-sky-300">تنويه أمني: </strong>
-            تسجيل الدخول مخصص فقط للحسابات المعتمدة. إضافة أي مدرب أو مساعد مدرب جديد تتم حصرياً من داخل النظام بواسطة <strong>المدير العام</strong> أو <strong>مسؤول الموارد البشرية (HR)</strong>.
-          </div>
         </div>
 
         {/* Error Alert */}
         {errorMsg && (
-          <div className="mb-4 p-3.5 bg-rose-500/20 border border-rose-500/40 rounded-2xl text-rose-200 text-xs flex items-center gap-2.5 animate-in fade-in">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-            <span className="font-semibold">{errorMsg}</span>
+          <div className="mb-4 p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2.5">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 stroke-[1.75]" />
+            <span className="font-medium">{errorMsg}</span>
           </div>
         )}
 
-        {/* Login Form Only (No Public Registration) */}
+        {/* Login Form */}
         <form
           onSubmit={handleLoginSubmit}
-          className="bg-slate-900/90 border border-slate-800 p-5 sm:p-6 rounded-3xl space-y-4 shadow-2xl backdrop-blur-md"
+          className="bg-white border border-slate-200/80 p-5 sm:p-6 rounded-2xl space-y-4 shadow-xs"
         >
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               رقم الهاتف أو البريد الإلكتروني
             </label>
             <div className="relative">
@@ -129,38 +110,39 @@ export function LoginView() {
                 type="text"
                 required
                 autoComplete="username"
+                dir="ltr"
                 value={identifier}
                 onChange={e => setIdentifier(e.target.value)}
-                placeholder="أدخل رقم الهاتف أو البريد الإلكتروني..."
-                className="w-full pr-10 pl-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all font-sans"
+                placeholder="01XXXXXXXXX"
+                className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 text-end placeholder-slate-400 outline-none focus:bg-white focus:border-sky-700 focus:ring-2 focus:ring-sky-700/10 transition-colors"
               />
-              <Phone className="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5" />
+              <Phone className="w-4 h-4 text-slate-400 absolute start-3.5 top-3 stroke-[1.75]" />
             </div>
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-bold text-slate-300">
-                كلمة المرور السرية
-              </label>
-            </div>
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              كلمة المرور
+            </label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 autoComplete="current-password"
+                dir="ltr"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="أدخل كلمة المرور..."
-                className="w-full pr-10 pl-10 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all font-mono"
+                placeholder="••••••••"
+                className="w-full ps-10 pe-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 text-end placeholder-slate-400 outline-none focus:bg-white focus:border-sky-700 focus:ring-2 focus:ring-sky-700/10 transition-colors"
               />
-              <Lock className="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5" />
+              <Lock className="w-4 h-4 text-slate-400 absolute start-3.5 top-3 stroke-[1.75]" />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute left-3.5 top-3.5 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute end-3.5 top-3 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showPassword ? <EyeOff className="w-4 h-4 stroke-[1.75]" /> : <Eye className="w-4 h-4 stroke-[1.75]" />}
               </button>
             </div>
           </div>
@@ -168,26 +150,29 @@ export function LoginView() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 active:scale-[0.98] text-white font-bold rounded-2xl text-xs sm:text-sm shadow-lg shadow-sky-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-3 bg-[#0c4a6e] hover:bg-[#075985] active:scale-[0.99] text-white font-medium rounded-xl text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
           >
             {submitting ? (
               <div className="inline-block animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
             ) : (
               <>
-                <LogIn className="w-4 h-4" />
-                <span>تسجيل الدخول إلى المنظومة</span>
+                <LogIn className="w-4 h-4 stroke-[1.75]" />
+                <span>دخول</span>
               </>
             )}
           </button>
+
+          <p className="text-[11px] text-slate-500 text-center pt-1 leading-relaxed">
+            إضافة حسابات المدربين أو المساعدين تتم من داخل النظام عبر المدير العام أو مسؤول الموارد البشرية.
+          </p>
         </form>
       </div>
 
       {/* Footer */}
-      <div className="text-center text-[11px] text-slate-500 py-2">
-        منظومة أكوا تراك برو © 2026 — حماية مشفرة وبيانات اعتماد موثقة
+      <div className="text-center text-xs text-slate-400 py-2">
+        أكاديمية مطروح للسباحة · 2026
       </div>
 
-      {/* Mobile QR Modal */}
       <MobileConnectModal
         isOpen={isMobileModalOpen}
         onClose={() => setIsMobileModalOpen(false)}
